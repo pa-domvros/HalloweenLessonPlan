@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Witches' Monster Adoption Lesson Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use a spooky, legible font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Tailwind Configuration (for theme colors and fonts) */
+        :root {
+            --color-primary: #ff8c00; /* Dark Orange / Pumpkin */
+            --color-secondary: #8a2be2; /* Blue Violet / Magic Purple */
+            --color-text-light: #f5f5dc; /* Off-White / Bone */
+            --color-text-dark: #222222;
+            --color-background: #1a1a1a; /* Very Dark Gray / Night */
+        }
+        .creepster-font { font-family: 'Creepster', cursive; }
+        .inter-font { font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--color-background);
+            color: var(--color-text-light);
+        }
+
+        /* Styling for the collapsible summary/header */
+        details summary {
+            cursor: pointer;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+            border: 2px solid var(--color-secondary);
+        }
+
+        details[open] summary {
+            background-color: var(--color-secondary);
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            color: var(--color-text-light);
+        }
+
+        details summary:hover {
+            background-color: rgba(138, 43, 226, 0.2);
+        }
+
+        /* Content area styling */
+        details div {
+            padding: 1rem;
+            border: 2px solid var(--color-secondary);
+            border-top: none;
+            border-bottom-left-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            background-color: rgba(255, 140, 0, 0.05); /* Very light orange tint */
+        }
+        
+        /* Style for the active/inactive toggle button */
+        .level-button {
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+        .level-button.active {
+            background-color: var(--color-primary);
+            color: var(--color-background);
+            border-color: var(--color-background);
+        }
+
+        /* Styling for the OMIT/CORE labels which now include the reason */
+        .activity-note {
+            font-size: 0.75rem;
+            line-height: 1rem;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            display: block;
+        }
+
+        /* Utility class to fix line length issues in preview fields */
+        .preview-field {
+            display: block; 
+            width: 100%;
+            border-bottom: 1px dashed #666;
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body class="inter-font min-h-screen p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- HEADER / TITLE -->
+        <header class="text-center mb-8 p-4 bg-gray-900/50 rounded-xl shadow-2xl shadow-purple-900/50">
+            <h1 class="creepster-font text-5xl sm:text-7xl text-primary mb-2" style="color: var(--color-primary);">
+                The Witches' Monster Adoption
+            </h1>
+            <p class="text-xl text-text-light/80 mb-4">A Magical Lesson Plan</p>
+
+            <!-- LEVEL TOGGLE -->
+            <div class="flex justify-center space-x-4">
+                <button id="level-a2" onclick="render('A2')" class="level-button active px-4 py-2 rounded-full border-2 border-primary bg-primary/20 hover:bg-primary/50 text-text-light font-bold">
+                    Level A2 (Elementary)
+                </button>
+                <button id="level-c1" onclick="render('C1')" class="level-button px-4 py-2 rounded-full border-2 border-primary bg-primary/20 hover:bg-primary/50 text-text-light font-bold">
+                    Level C1/C2 (Advanced)
+                </button>
+            </div>
+        </header>
+
+        <!-- METADATA CARD (Dynamic) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-center" id="metadata-card">
+            <div class="p-4 rounded-xl bg-purple-900/30 border-2 border-purple-700/50">
+                <p class="text-xs uppercase opacity-75">Topic</p>
+                <p class="font-semibold text-lg">Adopting and Caring for a Creature</p>
+            </div>
+            <div class="p-4 rounded-xl bg-purple-900/30 border-2 border-purple-700/50">
+                <p class="text-xs uppercase opacity-75">Level / Time</p>
+                <p id="metadata-level" class="font-semibold text-lg">A2 (Elementary) / 4 hours (approx. 40-45 minutes per session, flexible)</p>
+            </div>
+            <div class="p-4 rounded-xl bg-purple-900/30 border-2 border-purple-700/50">
+                <p class="text-xs uppercase opacity-75">Language Focus</p>
+                <p id="metadata-focus" class="font-semibold text-lg">Simple present (I am, He is), adjectives (colors, size, personality), possessives (my monster).</p>
+            </div>
+        </div>
+
+        <!-- COLLAPSIBLE LESSON SECTIONS (Dynamic) -->
+        <div class="space-y-6">
+
+            <!-- HOUR 1 -->
+            <details class="rounded-xl shadow-lg shadow-primary/20" id="h1">
+                <summary class="flex items-center justify-between text-lg font-bold inter-font">
+                    <span class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        HOUR 1: The Coven's Task & Choosing a Familiar
+                    </span>
+                    <span class="text-sm font-normal hidden sm:block text-primary/70">Click to expand</span>
+                </summary>
+                <div class="inter-font">
+                    <p class="mb-4 text-sm font-semibold uppercase text-primary" id="h1-objective">Main Objective: Students will introduce themselves as their witch character and choose a monster, describing it using simple adjectives.</p>
+                    <p class="mb-4 text-sm font-medium text-gray-300" id="h1-focus">Language Focus: Simple present (I am, He is), adjectives (colors, size, personality), possessives (my monster).</p>
+
+                    <ul class="space-y-3">
+                        <!-- Activity content will be injected here by JavaScript -->
+                    </ul>
+                </div>
+            </details>
+
+            <!-- HOUR 2 -->
+            <details class="rounded-xl shadow-lg shadow-primary/20" id="h2">
+                <summary class="flex items-center justify-between text-lg font-bold inter-font">
+                    <span class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        HOUR 2: The Paperwork & Monster Research
+                    </span>
+                    <span class="text-sm font-normal hidden sm:block text-primary/70">Click to expand</span>
+                </summary>
+                <div class="inter-font">
+                    <p class="mb-4 text-sm font-semibold uppercase text-primary" id="h2-objective">Main Objective: Students will fill out a simple form and read a text for specific information about monster care.</p>
+                    <p class="mb-4 text-sm font-medium text-gray-300" id="h2-focus">Language Focus: Answering what and why questions, reading for key information, vocabulary for daily care.</p>
+
+                    <ul class="space-y-3">
+                        <!-- Activity content will be injected here by JavaScript -->
+                    </ul>
+                </div>
+            </details>
+
+            <!-- HOUR 3 -->
+            <details class="rounded-xl shadow-lg shadow-primary/20" id="h3">
+                <summary class="flex items-center justify-between text-lg font-bold inter-font">
+                    <span class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        HOUR 3: The Shopping Trip & Persuasion
+                    </span>
+                    <span class="text-sm font-normal hidden sm:block text-primary/70">Click to expand</span>
+                </summary>
+                <div class="inter-font">
+                    <p class="mb-4 text-sm font-semibold uppercase text-primary" id="h3-objective">Main Objective: Students will practice reading for prices and write a simple letter giving reasons for their opinion.</p>
+                    <p class="mb-4 text-sm font-medium text-gray-300" id="h3-focus">Language Focus: Numbers, prices, I think... because..., sequencing words (first, also).<br><br>Note on the Shopping Activity: This activity serves as a bridge between research and persuasion. Narratively, it allows students to prove their preparedness to the adoption agency by showing they have bought the necessary supplies. Pedagogically, it provides a practical context for applying vocabulary from the reading, practicing numbers, and reading a text (the catalog) for specific information.</p>
+
+                    <ul class="space-y-3">
+                        <!-- Activity content will be injected here by JavaScript -->
+                    </ul>
+                </div>
+            </details>
+
+            <!-- HOUR 4 -->
+            <details class="rounded-xl shadow-lg shadow-primary/20" id="h4">
+                <summary class="flex items-center justify-between text-lg font-bold inter-font">
+                    <span class="flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z" />
+                        </svg>
+                        HOUR 4: The Interview & Adoption Day!
+                    </span>
+                    <span class="text-sm font-normal hidden sm:block text-primary/70">Click to expand</span>
+                </summary>
+                <div class="inter-font">
+                    <p class="mb-4 text-sm font-semibold uppercase text-primary" id="h4-objective">Main Objective: Students will practice asking and answering questions in a simple role-play.</p>
+                    <p class="mb-4 text-sm font-medium text-gray-300" id="h4-focus">Language Focus: Asking and answering simple present and future (will) questions.</p>
+
+                    <ul class="space-y-3">
+                        <!-- Activity content will be injected here by JavaScript -->
+                    </ul>
+                </div>
+            </details>
+
+        </div> <!-- End Collapsibles -->
+        
+        <!-- Materials Checklist Section -->
+        <div class="mt-10 p-6 bg-purple-900/50 rounded-xl border-2 border-primary/50 shadow-inner shadow-primary/20">
+            <h2 class="creepster-font text-3xl mb-4 text-primary">The Coven's Checklist</h2>
+            <p class="text-sm text-gray-400 mb-4"></p>
+            
+            <!-- Materials List -->
+            <ul class="text-base text-text-light/90 space-y-2 inter-font">
+                <li class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-green-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                    Printed images of the 6 witches
+                </li>
+                <li class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-green-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                    Printed materials from the "Adopt a Monster" PDF (monster cards, application, reading text, shopping lists, catalogs, receipts, interview questions, certificates)
+                </li>
+                <li class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-green-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                    Whiteboard or projector
+                </li>
+                <li class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-green-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                    Pens/pencils
+                </li>
+            </ul>
+
+            <!-- Dynamic Material Previews (A2 and C1 versions) -->
+            <div id="material-previews" class="mt-6 p-4 rounded-lg bg-gray-800/70 border border-gray-700/50">
+                <h3 class="font-bold text-xl mb-3 text-primary">Level <span id="preview-level-title">A2</span> Materials:</h3>
+                
+                <h4 class="font-semibold text-lg mt-4 text-purple-400">1. Adoption Application (A2 Version)</h4>
+                <div id="a2-application-preview" class="text-sm text-gray-300"></div>
+
+                <h4 class="font-semibold text-lg mt-4 text-purple-400">2. Caring For Your New Monster (A2 Reading Text)</h4>
+                <div id="a2-reading-preview" class="text-sm text-gray-300"></div>
+
+                <h4 class="font-semibold text-lg mt-4 text-purple-400">3. Caring For Your New Monster (A2 Questions)</h4>
+                <div id="a2-questions-preview" class="text-sm text-gray-300"></div>
+                
+                <h4 class="font-semibold text-lg mt-4 text-purple-400">4. Write a Letter (A2 Version)</h4>
+                <div id="a2-letter-preview" class="text-sm text-gray-300"></div>
+
+                <h4 class="font-semibold text-lg mt-4 text-purple-400">5. New Monster Interview Questions (A2 Version)</h4>
+                <div id="a2-interview-preview" class="text-sm text-gray-300"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- NEW FOOTER SECTION -->
+    <footer class="mt-12 py-4 text-center text-sm opacity-70 border-t border-purple-700/50">
+        <span class="creepster-font text-lg text-primary">
+            🎃🧙 Created by Panagiotis Domvros, English and Drama Teacher, All Rights Reserved 🧙🎃
+        </span>
+    </footer>
+
+
+    <script>
+        // Data structure holding lesson plan details for different levels
+        const lessonPlans = {
+            'A2': {
+                level: 'A2 (Elementary)',
+                time_note: '4 hours (approx. 40-45 minutes per session, flexible)',
+                focus: 'Simple present (I am, He is), adjectives (colors, size, personality), possessives (my monster).',
+                h1: {
+                    objective: 'Students will introduce themselves as their witch character and choose a monster, describing it using simple adjectives.',
+                    focus: 'Simple present (I am, He is), adjectives (colors, size, personality), possessives (my monster).',
+                    act1: {
+                        desc: '- Display the 6 witch images. Ask the class simple questions: "What color is her hair?", "Is she happy?", "What is she holding?". - Divide students into 6 groups and give each group a witch image. They are now that witch.',
+                        omit: 'No',
+                        type: 'CORE',
+                        time: '8 mins', // Reduced from 10
+                        title: '1. Meet the Coven (Warm-up)',
+                    },
+                    act2: {
+                        desc: '- Groups decide on a name for their witch (e.g., "Punk-Rock Penny", "Candy Cora"). - Teacher\'s Script: "Welcome, witches! Your coven needs to adopt magical monsters from the Monster-Co Rescue. Each group must choose one monster and prove you will be a good owner."',
+                        omit: 'No',
+                        type: 'CORE',
+                        time: '7 mins', // Reduced from 10
+                        title: '2. Name Your Witch & The Task',
+                    },
+                    act3: {
+                        desc: '- Spread out the monster picture cards from the PDF. - Each group chooses one monster to "adopt." They write a name for their monster on the card.',
+                        omit: 'No',
+                        type: 'CORE',
+                        time: '12 mins', // Reduced from 15
+                        title: '3. Choose Your Monster',
+                    },
+                    act4: {
+                        title: '4. Describe Your Monster',
+                        time: '15 mins', // Reduced from 20
+                        desc: '- On a piece of paper or the back of the card, groups write 3-4 simple sentences about their monster. - Model on board: "My monster\'s name is Zorp. He is purple. He has two big eyes. He is very funny."',
+                        omit: 'Yes, can be shortened. Students can just say the sentences instead of writing them.',
+                        type: 'OPTIONAL'
+                    }
+                },
+                h2: {
+                    objective: 'Students will fill out a simple form and read a text for specific information about monster care.',
+                    focus: 'Answering what and why questions, reading for key information, vocabulary for daily care.',
+                    act1: {
+                        title: '1. The Adoption Application',
+                        time: '20 mins', // Reduced from 25
+                        desc: '- Hand out the <strong>"Adoption Application"</strong> worksheet. - Explain the sections. Brainstorm simple "character traits" on the board (e.g., kind, patient, fun). - Model on board: "Trait: I am kind. Example: I give my monster hugs." - Groups work together to fill out the form for their witch.',
+                        omit: 'Yes, can be simplified to a verbal Q&A with the teacher instead of writing.',
+                        type: 'OPTIONAL'
+                    },
+                    act2: {
+                        title: '2. Monster Research',
+                        time: '20 mins', // Reduced from 25
+                        desc: '- Hand out the "Caring for Your New Monster" reading text and questions. - Students read the short text in their groups and answer the comprehension questions together. <strong>Focus on finding information in the text.</strong>',
+                        omit: 'No, this is a core reading skill task.',
+                        type: 'CORE'
+                    }
+                },
+                h3: {
+                    objective: 'Students will practice reading for prices and write a simple letter giving reasons for their opinion.',
+                    focus: 'Numbers, prices, I think... because..., sequencing words (first, also).',
+                    note: 'Note on the Shopping Activity: This activity serves as a bridge between research and persuasion. Narratively, it allows students to prove their preparedness to the adoption agency by showing they have bought the necessary supplies. Pedagogically, it provides a practical context for applying vocabulary from the reading, practicing numbers, and reading a text (the catalog) for specific information.',
+                    act1: {
+                        title: '1. Shopping for Supplies',
+                        time: '20 mins', // Reduced from 25
+                        desc: '- Give each group a "Monster Shopping List," a "Receipt," and a "Supply Catalog." - Groups must "buy" at least 5 items for their monster. They find the item in the catalog and write the item and price on the receipt. - (Optional Math Extension: Add the total).',
+                        omit: 'Yes, this is a good activity to omit if you are short on time.',
+                        type: 'OPTIONAL'
+                    },
+                    act2: {
+                        title: '2. Writing a Letter to Monster-Co',
+                        time: '20 mins', // Reduced from 25
+                        desc: '- Hand out the "Write a Letter" planning sheet. - Teacher\'s Script: "You must write a letter to convince Monster-Co that your witch should adopt the monster." - Guide them through the structure: Introduction (I think I would be a great owner), Reasons (First, because..., Also, because...), and Conclusion (Please let me adopt him!). - Groups plan and write the letter.',
+                        omit: 'Yes, this is a longer writing task and can be easily removed.',
+                        type: 'OPTIONAL'
+                    }
+                },
+                h4: {
+                    objective: 'Students will practice asking and answering questions in a simple role-play.',
+                    focus: 'Asking and answering simple present and future (will) questions.',
+                    act1: {
+                        title: '1. The Final Interview (Role-Play)',
+                        time: '20 mins', // Reduced from 25
+                        desc: '- Pair up the groups (Group 1 with 2, 3 with 4, etc.). - Hand out the "New Monster Interview Questions" sheet. - One group is the "Interviewer" from Monster-Co, the other is the "Witch." They ask and answer 4-5 questions. - Then, they switch roles.',
+                        omit: 'No, this is the main speaking and consolidation task.',
+                        type: 'CORE'
+                    },
+                    act2: {
+                        title: '2. Adoption Ceremony!',
+                        time: '10 mins', // Reduced from 15
+                        desc: '- Announce that all the witches have passed the interview! - Hand out the <strong>"Certificate of Adoption."</strong> - Each group fills in their Witch\'s Name and their Monster\'s Name. - The teacher signs the certificates as the "Head of Monster-Co."',
+                        omit: 'No, this is a fun and rewarding conclusion.',
+                        type: 'CORE'
+                    },
+                    act3: {
+                        title: '3. Coven Showcase (Wrap-up)',
+                        time: '10 mins', // Same
+                        desc: '- Each group presents their Witch, their Monster Card, and their Adoption Certificate to the class. A round of applause for everyone!',
+                        omit: 'Yes, can be shortened to a quick "well done everyone!"',
+                        type: 'OPTIONAL'
+                    }
+                },
+                materials: {
+                    application: `<div class="p-3 border border-gray-600 rounded-md bg-gray-900/50">
+                        <p><strong>Witch's Name:</strong> <span class="preview-field"></span></p>
+                        <p><strong>Monster's Name:</strong> <span class="preview-field"></span></p>
+                        <p class="mt-2"><strong>Why are you a good monster owner?</strong> Tell us about you. (Examples: I am kind. I am fun. I am patient.)</p>
+                        <p>Trait 1: <span class="preview-field"></span></p>
+                        <p>Example: <span class="preview-field"></span></p>
+                        <p>Trait 2: <span class="preview-field"></span></p>
+                        <p>Example: <span class="preview-field"></span></p>
+                        <p class="mt-2"><strong>Tell us about the new home for your monster.</strong></p>
+                        <p>Food: What will your monster eat? <span class="preview-field"></span></p>
+                        <p>Sleep: Where will your monster sleep? <span class="preview-field"></span></p>
+                        <p>Play: What games will you play? <span class="preview-field"></span></p>
+                    </div>`,
+                    reading: `<div class="p-3 border border-gray-600 rounded-md bg-gray-900/50">
+                        <p><strong>Congratulations on your new monster!</strong> Taking care of a monster is fun. Like people, monsters need good food, play, and sleep to be happy and healthy. Here is how to care for your new friend.</p>
+                        <p class="mt-2"><strong>DIET</strong><br>Monsters like to eat funny things! For your monster to be happy, give it a mix of spooky snacks and healthy food. Monsters love gummy worms, candy, and colorful vegetables. Monsters also love surprises, so be creative with their meals!</p>
+                        <p class="mt-2"><strong>PLAY & FUN</strong><br>Monsters have a lot of energy. It is important that they play. Your monster will love games like "Hide and Shriek" or "Monster Tag". They also love to dance to music. Playing helps your monster stay healthy and sleep well at night.</p>
+                        <p class="mt-2"><strong>SLEEP</strong><br>Monsters need to sleep a lot! Your monster needs a soft, comfortable bed. They love scary bedtime stories. Read them a scary story to help them sleep. If you hear loud snoring, don't worry! It means your monster is sleeping very well.</p>
+                        <p class="mt-2"><strong>MAGICAL POWERS</strong><br>Your monster is magical! Every monster has special powers. You will see these powers soon. Help your monster use its powers in a safe place. With your love and care, you and your monster will have a fantastic time and be great friends.</p>
+                    </div>`,
+                    questions: `<div class="p-3 border border-gray-600 rounded-md bg-gray-900/50">
+                        <p>What are two foods that monsters like to eat?</p>
+                        <p><span class="preview-field w-1/2 inline-block"></span> and <span class="preview-field w-1/2 inline-block"></span></p>
+                        <p class="mt-2">What is a game monsters like to play?</p>
+                        <p><span class="preview-field"></span></p>
+                        <p class="mt-2">What helps a monster go to sleep?</p>
+                        <p><span class="preview-field"></span></p>
+                    </div>`,
+                    letter: `<div class="p-3 border border-gray-600 rounded-md bg-gray-900/50">
+                        <p class="font-bold">Write a letter to Monster-Co. Tell them why you will be a good monster owner.</p>
+                        <p class="mt-2"><strong>INTRODUCTION</strong> (Start with how you feel.)<br>Example: "I think I will be a great owner for a monster."<br><span class="preview-field"></span><span class="preview-field"></span></p>
+                        <p class="mt-2"><strong>REASON 1</strong> (Why are you a good owner?)<br>Example: "First, I am very kind. I will give my monster hugs."<br><span class="preview-field"></span><span class="preview-field"></span></p>
+                        <p class="mt-2"><strong>REASON 2</strong> (Give another reason.)<br>Example: "Also, my house is big. My monster can play."<br><span class="preview-field"></span><span class="preview-field"></span></p>
+                        <p class="mt-2"><strong>CONCLUSION</strong> (Finish your letter.)<br>Example: "Please let me adopt this monster. Thank you."<br><span class="preview-field"></span><span class="preview-field"></span></p>
+                    </div>`,
+                    interview: `<div class="p-3 border border-gray-600 rounded-md bg-gray-900/50">
+                        <p class="font-bold">Ask your partner these questions.</p>
+                        <ul class="list-disc list-inside ml-2 space-y-1">
+                            <li>What kind of monster do you want? (e.g., big, small, funny, scary?)</li>
+                            <li>Why do you want a monster?</li>
+                            <li>Do you have experience with monsters? (Yes / No)</li>
+                            <li>How much time can you play with your monster every day?</li>
+                            <li>How will you exercise your monster?</li>
+                            <li>What toys will you give your monster?</li>
+                            <li>How will you train your new monster?</li>
+                            <li>What problems could happen with your monster?</li>
+                        </ul>
+                    </div>`
+                }
+            },
+            'C1': {
+                level: 'C1/C2 (Advanced)',
+                time_note: '4 hours (approx. 40-45 minutes per session, flexible)',
+                focus: 'Formal Argumentation, Ethical Debate, Mitigation Strategy.',
+                h1: {
+                    objective: 'Students will establish a complex character persona (alias) and a rationale for their monstrous choice, using advanced descriptive language and justification.',
+                    focus: 'Advanced descriptive language, complex sentence structures, justification of choice.',
+                    act1: {
+                        desc: '- Display the 6 witch images. Students briefly analyze the images. - Divide students into 6 groups. Each group assumes a complex witch alias/persona.',
+                        omit: 'No',
+                        type: 'CORE',
+                        time: '8 mins', // Reduced from 10
+                        title: '1. Meet the Coven (Warm-up)',
+                    },
+                    act2: {
+                        desc: '- Groups finalize their Coven Alias. - Teacher\'s Script: "Your Coven is required to submit a highly detailed proposal to the Monster-Co Acquisitions Board, demonstrating your unparalleled suitability as guardians."',
+                        omit: 'No',
+                        type: 'CORE',
+                        time: '7 mins', // Reduced from 10
+                        title: '2. Name Your Witch & The Task',
+                    },
+                    act3: {
+                        desc: '- Groups select one monster card. They develop a <strong>Monstrous Designation</strong> for their choice (e.g., "The Abominable Floof" or "Entity 734").',
+                        omit: 'No',
+                        type: 'CORE',
+                        time: '12 mins', // Reduced from 15
+                        title: '3. Choose Your Monster',
+                    },
+                    act4: {
+                        title: '4. Formal Rationale & Justification',
+                        time: '15 mins', // Reduced from 20
+                        desc: 'Groups must formulate a 3-4 sentence <strong>Formal Rationale</strong> for their monster choice, using complex adjectives and sophisticated justifications (e.g., "The creature\'s aberrant psychology necessitates a structured and dynamic environment.").',
+                        omit: 'No',
+                        type: 'CORE'
+                    }
+                },
+                h2: {
+                    objective: 'Students will complete a detailed official application and critically analyze a guide on "Monstrous Creature Husbandry" for ethical and practical implications.',
+                    focus: 'Formal register, critical reading, vocabulary for complex care plans (e.g., regimen, husbandry, ethical dilemmas).',
+                    act1: {
+                        title: '1. The Official Monster Adoption Application',
+                        time: '20 mins', // Reduced from 25
+                        desc: '- Hand out the <strong>C1 "Official Monster Adoption Application"</strong>. Groups must articulate <strong>Core Competencies</strong> and justify their <strong>Nutritional Regimen and Habitation Plan</strong> with detailed, well-reasoned responses. <strong>Focus on depth and formal language.</strong>',
+                        omit: 'Yes, can be condensed to a verbal presentation of the key sections.',
+                        type: 'OPTIONAL'
+                    },
+                    act2: {
+                        title: '2. Critical Husbandry Analysis',
+                        time: '20 mins', // Reduced from 25
+                        desc: '- Students read the <strong>C1 "A Guardian\'s Guide to Monstrous Creature Husbandry"</strong> and answer the <strong>Analysis & Critical Thinking Questions</strong>, critically evaluating ethical dilemmas and unforeseen consequences.',
+                        omit: 'No, this is the core critical reading and analysis task.',
+                        type: 'CORE'
+                    }
+                },
+                h3: {
+                    objective: 'Students will synthesize research to construct a Formal Letter of Intent and practice persuasion, focusing on rhetoric and logical structuring.',
+                    focus: 'Formal persuasive writing, rhetorical devices, logical argumentation (Argument 1, Argument 2, Conclusion).',
+                    note: 'The shopping activity is adapted to require detailed justification, serving as a bridge between research and formal written persuasion.',
+                    act1: {
+                        title: '1. Shopping & Budgetary Justification',
+                        time: '20 mins', // Reduced from 25
+                        desc: 'Groups complete the shopping task (list, receipt, catalog), adding a component of <strong>budgetary justification</strong> for the adoption board (explaining why the chosen supplies are necessary for the creature\'s specific needs) after reading the <strong>Nutritional Philosophy</strong> section.',
+                        omit: 'Yes, this is an ancillary task focused on vocabulary and prices.',
+                        type: 'OPTIONAL'
+                    },
+                    act2: {
+                        title: '2. Writing a Formal Letter of Intent',
+                        time: '20 mins', // Reduced from 25
+                        desc: '- Task: Write a <strong>formal and highly persuasive letter</strong> (C1 version) to the Acquisitions Board. - Guide them to structure arguments on suitability and comprehensive care strategy using advanced vocabulary and formal tone.',
+                        omit: 'Yes, this is a longer writing task and can be easily removed.',
+                        type: 'OPTIONAL'
+                    }
+                },
+                h4: {
+                    objective: 'Students will engage in a Guardian Assessment Interview, articulating complex philosophies and contingency plans in a formal, argumentative role-play setting.',
+                    focus: 'Argumentation, debate, mitigation strategies, philosophical articulation.',
+                    act1: {
+                        title: '1. The Guardian Assessment Interview (Debate)',
+                        time: '20 mins', // Reduced from 25
+                        desc: '- Pair up groups. One side is the <strong>Acquisitions Board</strong>, the other is the <strong>Applicant</strong>. They discuss points from the <strong>C1 Interview Questions</strong> (e.g., ethical dilemmas, mitigation strategies) in a formal, advanced discussion.',
+                        omit: 'No, this is the core debate and speaking consolidation task.',
+                        type: 'CORE'
+                    },
+                    act2: {
+                        title: '2. Adoption Ceremony!',
+                        time: '10 mins', // Reduced from 15
+                        desc: '- Announce that all applicants have been approved! - Hand out the <strong>"Certificate of Adoption."</strong> - Each group fills in their Witch\'s Name/Alias and their Monster\'s Designation. - The teacher signs the certificates as the "Head of Monster-Co."',
+                        omit: 'No',
+                        type: 'CORE'
+                    },
+                    act3: {
+                        title: '3. Coven Showcase (Wrap-up)',
+                        time: '10 mins', // Same
+                        desc: '- Each group presents their Witch Alias, Monster Designation, and their Adoption Certificate to the class. A final round of applause.',
+                        omit: 'Yes, can be shortened to a quick "well done everyone!"',
+                        type: 'OPTIONAL'
+                    }
+                },
+                materials: {
+                    application: `<div class="p-3 border border-gray-600 rounded-md bg-gray-900/50">
+                        <p class="font-bold">INSTRUCTIONS: Please complete all sections of this application with detailed, well-reasoned responses. The quality of your answers will be a primary factor in the assessment of your suitability as a monstrous creature guardian.</p>
+                        <h5 class="font-semibold text-base mt-3">Section A: Applicant Profile</h5>
+                        <p><strong>Applicant Name/Coven Alias:</strong> <span class="preview-field"></span></p>
+                        <p><strong>Proposed Monster Name/Designation:</strong> <span class="preview-field"></span></p>
+                        <h5 class="font-semibold text-base mt-3">Section B: Guardian Suitability Assessment</h5>
+                        <p class="font-medium">1. Core Competencies: Identify two key attributes you possess that make you an ideal guardian for a magical creature. Provide a detailed justification for each, referencing past experiences where applicable.</p>
+                        <p>Attribute 1: <span class="preview-field"></span></p>
+                        <p>Justification: <span class="preview-field"></span><span class="preview-field"></span></p>
+                        <p class="mt-2">Attribute 2: <span class="preview-field"></span></p>
+                        <p>Justification: <span class="preview-field"></span><span class="preview-field"></span></p>
+                        <h5 class="font-semibold text-base mt-3">Section C: Proposed Care and Enrichment Plan</h5>
+                        <p class="font-medium">1. Nutritional Regimen: Outline your proposed dietary plan. Go beyond simple food items to discuss how you will ensure a balanced, stimulating, and species-appropriate diet.<br><span class="preview-field"></span><span class="preview-field"></span></p>
+                        <p class="font-medium mt-2">2. Habitation & Environment: Describe the living environment you will provide. Detail how it will be adapted to meet the physical and psychological needs of your specific monster.<br><span class="preview-field"></span><span class="preview-field"></span></p>
+                        <p class="font-medium mt-2">3. Psychological & Physical Enrichment: Detail your strategy for keeping the monster engaged, stimulated, and physically active. Consider its magical propensities and innate instincts.<br><span class="preview-field"></span><span class="preview-field"></span></p>
+                    </div>`,
+                    reading: `<div class="p-3 border border-gray-600 rounded-md bg-gray-900/50">
+                        <p class="font-bold">The adoption of a monstrous entity is a profound responsibility, extending far beyond rudimentary care. This guide outlines the fundamental principles of advanced creature husbandry, ensuring the holistic well-being of your new companion.</p>
+                        <p class="mt-2"><strong>NUTRITIONAL PHILOSOPHY</strong><br>A monster's dietary needs are intrinsically linked to its magical and biological composition. While many exhibit a palate for the unconventional (e.g., ectoplasmic snacks, calcified candies), a regimen based solely on such items can lead to magical instability and physical decline. The sophisticated guardian must therefore practice "culinary alchemy," creatively integrating essential nutrients into meals that satisfy the creature's often bizarre cravings. For instance, nutrient-dense vegetables can be disguised as "petrified eyeballs," providing both sustenance and thematic appeal. A varied and surprising diet is crucial for preventing ennui and promoting a healthy metabolism.</p>
+                        <p class="mt-2"><strong>HABITAT AND STIMULATION</strong><br>Monsters possess a complex psychology that necessitates a stimulating and secure environment. It is imperative that their habitat is not merely a cage but a dynamic ecosystem. This involves providing varied terrain, opportunities for seclusion, and puzzles or challenges that engage their problem-solving faculties. Physical activity must be tailored to the creature's unique physiology. Activities like "Hide and Shriek" or spontaneous "dance frenzies" serve not only as exercise but also as vital outlets for instinctual behaviors, preventing the development of destructive tendencies.</p>
+                        <p class="mt-2"><strong>MANAGING NOCTURNAL AND PARANORMALCYCLES</strong><br>Sleep patterns in monsters are often erratic and deeply connected to paranormal phenomena. A comfortable, fortified den is essential. Many species find comfort in unsettling narratives or "scary stories," which appear to align with their natural cognitive rhythms and aid in entering a restful state. Auditory manifestations such as guttural snoring or ethereal howling are standard indicators of deep sleep and should not be cause for alarm; rather, they signify a creature at peace in its environment.</p>
+                        <p class="mt-2"><strong>ETHICS OF MAGICAL ABILITIES</strong><br>Perhaps the most significant aspect of guardianship is overseeing the development of a monster's innate magical powers. These abilities are not mere tricks; they are an extension of the creature's being. The guardian's role is to facilitate the safe exploration and control of these powers, establishing clear boundaries without stifling natural expression. This requires a delicate balance of mentorship and discipline, ensuring that the monster's magical maturation is a positive and controlled process, safeguarding both the creature and the surrounding community.</p>
+                    </div>`,
+                    questions: `<div class="p-3 border border-gray-600 rounded-md bg-gray-900/50">
+                        <p class="font-bold">Analysis & Critical Thinking Questions</p>
+                        <ul class="list-disc list-inside ml-2 space-y-1">
+                            <li>Based on the text, what are the potential ethical dilemmas a guardian might face when managing a monster's magical abilities?</li>
+                            <li>Critically evaluate the guide's "culinary alchemy" approach. What might be some unforeseen consequences of consistently disguising nutritious food?</li>
+                            <li>The text suggests that certain activities prevent "destructive tendencies." Infer what some of these tendencies might be and explain the psychological reasoning behind the proposed solutions.</li>
+                        </ul>
+                    </div>`,
+                    letter: `<div class="p-3 border border-gray-600 rounded-md bg-gray-900/50">
+                        <p class="font-bold">Task: Write a formal and persuasive letter to the Monster-Co Rescue's acquisitions board. Your objective is to convince them of your unparalleled suitability as a guardian for the monster you have chosen.</p>
+                        <p class="mt-2"><strong>Structure your letter to include:</strong></p>
+                        <ul class="list-disc list-inside ml-2 space-y-1">
+                            <li><strong>Introduction:</strong> A clear statement of purpose—which monster you wish to adopt and a thesis statement on why you are the ideal candidate.</li>
+                            <li><strong>Argument 1 - Justification of Skills:</strong> Elaborate on your personal attributes and past experiences, presenting a compelling case for your competence in handling magical creatures.</li>
+                            <li><strong>Argument 2 - Comprehensive Care Strategy:</strong> Summarize your proposed care plan (nutrition, habitat, enrichment), demonstrating foresight and a deep understanding of the creature's needs.</li>
+                            <li><strong>Conclusion:</strong> Reiterate your commitment and express your eagerness to provide a superior, lifelong home for the creature. Maintain a professional and respectful tone throughout.</li>
+                        </ul>
+                    </div>`,
+                    interview: `<div class="p-3 border border-gray-600 rounded-md bg-gray-900/50">
+                        <p class="font-bold">Be prepared to discuss the following points in a formal interview.</p>
+                        <ul class="list-disc list-inside ml-2 space-y-1">
+                            <li>Articulate your philosophy on the guardianship of sentient, non-human entities.</li>
+                            <li>Hypothesize a scenario in which your monster's magical abilities cause an unforeseen public disturbance. Detail your step-by-step mitigation strategy.</li>
+                            <li>Discuss how you would balance the monster's need for autonomy with potential public safety concerns.</li>
+                            <li>Describe your methodology for diagnosing and addressing behavioral issues that may stem from innate predatory or territorial instincts.</li>
+                            <li>How would you approach the long-term education and moral development of a creature with supernatural capabilities?</li>
+                            <li>Explain how you would handle a situation where your monster forms a detrimental attachment to a person or object.</li>
+                            <li>What is your contingency plan should you become unable to care for the monster in the long term?</li>
+                            <li>Debate the proposition that confining magical creatures, even in an enriching environment, is inherently unethical.</li>
+                        </ul>
+                    </div>`
+                }
+            }
+        };
+
+        // Function to update the materials preview section
+        function updateMaterialsPreview(level) {
+            const materials = lessonPlans[level].materials;
+            const previewContainer = document.getElementById('material-previews');
+
+            // Update section title
+            document.getElementById('preview-level-title').textContent = level;
+
+            // Update content based on level
+            document.getElementById('a2-application-preview').innerHTML = materials.application;
+            document.getElementById('a2-reading-preview').innerHTML = materials.reading;
+            document.getElementById('a2-questions-preview').innerHTML = materials.questions;
+            document.getElementById('a2-letter-preview').innerHTML = materials.letter;
+            document.getElementById('a2-interview-preview').innerHTML = materials.interview;
+        }
+
+        function renderLessonPlan(level) {
+            const data = lessonPlans[level];
+
+            // Update Metadata Card (includes time_note)
+            document.getElementById('metadata-level').textContent = data.time_note;
+            document.getElementById('metadata-focus').textContent = data.focus;
+
+            // Update Hour 1
+            document.getElementById('h1-objective').textContent = 'Main Objective: ' + data.h1.objective;
+            document.getElementById('h1-focus').textContent = 'Language Focus: ' + data.h1.focus;
+            
+            // Update Hour 2
+            document.getElementById('h2-objective').textContent = 'Main Objective: ' + data.h2.objective;
+            document.getElementById('h2-focus').textContent = 'Language Focus: ' + data.h2.focus;
+            
+            // Update Hour 3
+            document.getElementById('h3-objective').textContent = 'Main Objective: ' + data.h3.objective;
+            // The note is complex, so we'll construct it explicitly.
+            document.getElementById('h3-focus').innerHTML = 'Language Focus: ' + data.h3.focus + (data.h3.note ? '<br><br>' + data.h3.note : '');
+            
+            // Update Hour 4
+            document.getElementById('h4-objective').textContent = 'Main Objective: ' + data.h4.objective;
+            document.getElementById('h4-focus').textContent = 'Language Focus: ' + data.h4.focus;
+            
+            // Update Toggle Button Styles
+            document.getElementById('level-a2').classList.remove('active');
+            document.getElementById('level-c1').classList.remove('active');
+            document.getElementById(`level-${level.toLowerCase()}`).classList.add('active');
+
+            // Update Materials Preview
+            updateMaterialsPreview(level);
+        }
+
+        // --- Helper to render the static/core activities (used for H1.1-H1.3)
+        function renderStaticActivity(activityData) {
+            const typeClass = activityData.type === 'CORE' ? 'bg-green-900 text-green-300' : 'bg-yellow-800 text-yellow-300';
+            const noteClass = activityData.type === 'CORE' ? 'bg-green-900/50 text-green-400/80' : 'bg-yellow-800/50 text-yellow-400/80';
+            
+            return `
+                <li class="p-3 bg-gray-800/50 rounded-md flex justify-between items-start">
+                    <div class="flex-grow">
+                        <span class="font-bold text-base">${activityData.title}</span> (${activityData.time})
+                        <p class="text-sm text-gray-400">${activityData.desc}</p>
+                    </div>
+                    <div class="ml-4 flex-shrink-0">
+                        <span class="px-2 py-0.5 text-xs font-semibold ${typeClass} rounded-full">${activityData.type}</span>
+                        <span class="activity-note ${noteClass}">${activityData.omit}</span>
+                    </div>
+                </li>
+            `;
+        }
+
+        // --- Helper to render fully dynamic activities
+        function renderDynamicActivity(activityData, id) {
+            const typeClass = activityData.type === 'CORE' ? 'bg-green-900 text-green-300' : 'bg-yellow-800 text-yellow-300';
+            const noteClass = activityData.type === 'CORE' ? 'bg-green-900/50 text-green-400/80' : 'bg-yellow-800/50 text-yellow-400/80';
+
+            // Note: We use innerHTML for desc because it contains <strong> tags
+            return `
+                <li class="p-3 bg-gray-800/50 rounded-md flex justify-between items-start" id="${id}">
+                    <div class="flex-grow">
+                        <span class="font-bold text-base" id="${id}-title">${activityData.title}</span> (${activityData.time})
+                        <p class="text-sm text-gray-400" id="${id}-desc">${activityData.desc}</p>
+                    </div>
+                    <div class="ml-4 flex-shrink-0">
+                        <span class="px-2 py-0.5 text-xs font-semibold ${typeClass} rounded-full">${activityData.type}</span>
+                        <span class="activity-note ${noteClass}">${activityData.omit}</span>
+                    </div>
+                </li>
+            `;
+        }
+
+        // --- Utility function to re-render the activity list structure (replaces old list items) ---
+        function updateActivityListStructure(level) {
+            const data = lessonPlans[level];
+            const hours = ['h1', 'h2', 'h3', 'h4'];
+            
+            hours.forEach(hourKey => {
+                const hourData = data[hourKey];
+                let listHtml = '';
+                
+                // Helper function to dynamically pull activity data by number
+                const getAct = (num) => hourData[`act${num}`];
+
+                if (hourKey === 'h1') {
+                    // H1.1, H1.2, H1.3 are static, H1.4 is dynamic (uses different structure keys)
+                    listHtml += renderStaticActivity(getAct(1));
+                    listHtml += renderStaticActivity(getAct(2));
+                    listHtml += renderStaticActivity(getAct(3));
+                    listHtml += renderDynamicActivity(getAct(4), 'h1-act4');
+                
+                } else if (hourKey === 'h2') {
+                    listHtml += renderDynamicActivity(getAct(1), 'h2-act1');
+                    listHtml += renderDynamicActivity(getAct(2), 'h2-act2');
+
+                } else if (hourKey === 'h3') {
+                    listHtml += renderDynamicActivity(getAct(1), 'h3-act1');
+                    listHtml += renderDynamicActivity(getAct(2), 'h3-act2');
+
+                } else if (hourKey === 'h4') {
+                    listHtml += renderDynamicActivity(getAct(1), 'h4-act1');
+                    listHtml += renderDynamicActivity(getAct(2), 'h4-act2');
+                    listHtml += renderDynamicActivity(getAct(3), 'h4-act3');
+                }
+
+                // Inject the generated HTML back into the correct hour's collapsible
+                const activityListContainer = document.querySelector(`#${hourKey} > div > ul`);
+                if (activityListContainer) {
+                    activityListContainer.innerHTML = listHtml;
+                }
+            });
+        }
+
+
+        // The main render function now orchestrates the updates
+        function render(level) {
+            // 1. Update the top-level details (objectives, focuses, metadata)
+            renderLessonPlan(level);
+            
+            // 2. Update the activity list structure (fills in the dynamic activity content inside the <ul>)
+            updateActivityListStructure(level);
+        }
+
+
+        // Initialize with A2 level content on page load
+        window.onload = () => render('A2');
+
+    </script>
+</body>
+</html>
